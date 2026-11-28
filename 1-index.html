@@ -1,0 +1,1919 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark light" />
+    <title>قسّم — حساب مصاريف المجموعات بدون تسجيل</title>
+    <meta
+      name="description"
+      content="قسّم مصاريف السكن والسفر بين الأصدقاء، واحصل على خطة تسوية بأقل عدد تحويلات. يعمل بدون إنترنت وبدون حساب."
+    />
+    <style>:root {
+  --bg: #0d1014;
+  --surface: #151a21;
+  --surface-2: #1b222b;
+  --line: #26303b;
+  --text: #eef2f6;
+  --muted: #93a1b1;
+  --accent: #37d2a0;
+  --accent-ink: #04231a;
+  --danger: #ff6b6b;
+  --warn: #f5b544;
+  --radius: 16px;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+html[data-theme='light'] {
+  --bg: #f4f6f8;
+  --surface: #ffffff;
+  --surface-2: #f0f3f6;
+  --line: #dfe5ec;
+  --text: #131a21;
+  --muted: #5d6b7a;
+  --accent: #0f9d74;
+  --accent-ink: #ffffff;
+  --danger: #c62828;
+  --warn: #a86a00;
+  --shadow: 0 8px 24px rgba(16, 24, 40, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+body {
+  font-family: 'Segoe UI', 'Noto Naskh Arabic', Tahoma, system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-text-size-adjust: 100%;
+}
+
+#app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.brand-text strong {
+  font-size: 18px;
+}
+
+.brand-text small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.page {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 18px 16px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: 1;
+}
+
+.hero h1 {
+  font-size: 26px;
+  line-height: 1.3;
+  margin: 6px 0 8px;
+}
+
+.hero p {
+  color: var(--muted);
+  margin: 0 0 16px;
+  font-size: 15px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
+}
+
+.panel-muted {
+  background: var(--surface-2);
+  box-shadow: none;
+}
+
+.panel-danger {
+  border-color: color-mix(in srgb, var(--danger) 45%, var(--line));
+}
+
+.panel-title {
+  font-size: 16px;
+  margin: 0 0 12px;
+  color: var(--text);
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 6px 0 10px;
+}
+
+.hint.ok {
+  color: var(--accent);
+}
+
+.btn {
+  appearance: none;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  padding: 11px 16px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--surface-2);
+  color: var(--text);
+  transition: transform 0.06s ease, filter 0.15s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--text);
+}
+
+.btn-danger {
+  background: transparent;
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.icon-btn {
+  appearance: none;
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--text);
+  border-radius: 10px;
+  width: 38px;
+  height: 38px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.link-btn {
+  appearance: none;
+  background: none;
+  border: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 4px 2px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.link-btn.danger {
+  color: var(--danger);
+}
+
+.empty {
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  padding: 28px 18px;
+  text-align: center;
+  background: var(--surface);
+}
+
+.empty-title {
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+
+.empty-body {
+  color: var(--muted);
+  margin: 0 0 14px;
+  font-size: 14px;
+}
+
+.banner {
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line));
+  border-radius: var(--radius);
+  padding: 14px 16px;
+}
+
+.banner p {
+  margin: 0 0 10px;
+  font-size: 14px;
+}
+
+.group-list,
+.expense-list,
+.balance-list,
+.member-list,
+.transfer-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.group-card {
+  width: 100%;
+  text-align: right;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: 'name total' 'meta state';
+  gap: 4px 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.group-name {
+  grid-area: name;
+  font-weight: 700;
+}
+
+.group-meta {
+  grid-area: meta;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.group-total {
+  grid-area: total;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.group-state {
+  grid-area: state;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: left;
+}
+
+.group-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.group-title {
+  font-size: 22px;
+  margin: 0;
+}
+
+.group-sub {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.tab {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.tab.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+
+.tab-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.expense {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+
+.expense-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.expense-desc {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.expense-meta {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.expense-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.expense-amount {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+.field > span,
+.field legend {
+  font-size: 13px;
+  color: var(--muted);
+  padding: 0;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.input {
+  width: 100%;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--text);
+  border-radius: 12px;
+  padding: 11px 12px;
+  font: inherit;
+  font-size: 15px;
+}
+
+.input:focus-visible,
+.btn:focus-visible,
+.tab:focus-visible,
+.icon-btn:focus-visible,
+.chip:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.textarea {
+  resize: vertical;
+  font-family: ui-monospace, 'Cascadia Code', Menlo, monospace;
+  font-size: 12px;
+  direction: ltr;
+  text-align: left;
+  word-break: break-all;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 7px 12px;
+  font-size: 14px;
+  cursor: pointer;
+  color: var(--muted);
+  background: var(--surface-2);
+}
+
+.chip.is-on {
+  border-color: var(--accent);
+  color: var(--text);
+  background: color-mix(in srgb, var(--accent) 16%, var(--surface));
+}
+
+.chip input {
+  accent-color: var(--accent);
+}
+
+.parts {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+}
+
+.form-errors {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--danger);
+  font-size: 14px;
+}
+
+.form-errors p {
+  margin: 0;
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.row > .input {
+  flex: 1 1 160px;
+  width: auto;
+  min-width: 0;
+}
+
+.balance {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+}
+
+.balance-amount {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.balance-tag {
+  font-size: 12px;
+  color: var(--muted);
+  min-width: 48px;
+  text-align: left;
+}
+
+.balance.owed .balance-amount {
+  color: var(--accent);
+}
+
+.balance.owes .balance-amount {
+  color: var(--danger);
+}
+
+.transfer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  font-size: 15px;
+}
+
+.transfer-from,
+.transfer-to {
+  font-weight: 700;
+}
+
+.transfer-amount {
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.transfer-arrow {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.member {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.member-input {
+  flex: 1;
+}
+
+.summary {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  font-family: inherit;
+  font-size: 14px;
+  white-space: pre-wrap;
+  margin: 0 0 12px;
+}
+
+.file-btn {
+  display: inline-block;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 14px;
+  cursor: pointer;
+  color: var(--text);
+}
+
+.foot {
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  padding: 4px 8px 0;
+}
+
+.foot p {
+  margin: 0;
+}
+
+#toast-host {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 18px;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 40;
+  padding: 0 16px;
+}
+
+.toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 520px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 10px 16px;
+  box-shadow: var(--shadow);
+  font-size: 14px;
+}
+
+.toast-error {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.toast-action {
+  appearance: none;
+  background: none;
+  border: none;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (min-width: 640px) {
+  .page {
+    padding: 26px 20px 72px;
+  }
+  .hero h1 {
+    font-size: 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+</style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <noscript>هذا التطبيق يحتاج إلى تشغيل JavaScript في المتصفح.</noscript>
+    <script>(function () {
+'use strict';
+// Qassem (قسّم) — pure domain logic. No DOM, no storage, no network.
+// All money is handled as integer minor units (piasters/halalas/cents) to avoid float drift.
+
+const SCHEMA_VERSION = 1;
+
+const CURRENCIES = {
+  EGP: { label: 'جنيه مصري', short: 'ج.م' },
+  SAR: { label: 'ريال سعودي', short: 'ر.س' },
+  AED: { label: 'درهم إماراتي', short: 'د.إ' },
+  KWD: { label: 'دينار كويتي', short: 'د.ك', decimals: 3 },
+  USD: { label: 'دولار أمريكي', short: '$' },
+  EUR: { label: 'يورو', short: '€' },
+};
+
+function decimalsFor(currency) {
+  return (CURRENCIES[currency] && CURRENCIES[currency].decimals) || 2;
+}
+
+// "1,234.5" | "١٢٣" | "12.345" -> integer minor units, or null when not a valid positive-ish number.
+function parseMoney(input, currency = 'EGP') {
+  if (typeof input === 'number') {
+    if (!Number.isFinite(input)) return null;
+    return Math.round(input * Math.pow(10, decimalsFor(currency)));
+  }
+  if (typeof input !== 'string') return null;
+  const western = input
+    .replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x0660))
+    .replace(/[\u06f0-\u06f9]/g, (d) => String(d.charCodeAt(0) - 0x06f0))
+    .replace(/[,\u066c\u060c\s]/g, '')
+    .replace(/٫/g, '.');
+  const match = /^(-?)(\d*)(?:\.(\d*))?$/.exec(western);
+  if (!match) return null;
+  const sign = match[1] === '-' ? -1 : 1;
+  const rawInt = match[2] || '';
+  const fracPart = match[3] || '';
+  if (rawInt === '' && fracPart === '') return null;
+  const intPart = rawInt || '0';
+  const decimals = decimalsFor(currency);
+  const padded = (fracPart + '0'.repeat(decimals + 1)).slice(0, decimals + 1);
+  const kept = padded.slice(0, decimals);
+  const roundDigit = Number(padded.charAt(decimals) || '0');
+  const value = Number(intPart) * Math.pow(10, decimals) + Number(kept || '0') + (roundDigit >= 5 ? 1 : 0);
+  if (!Number.isFinite(value)) return null;
+  return sign * value;
+}
+
+function formatMoney(minor, currency = 'EGP') {
+  const d = decimalsFor(currency);
+  const neg = minor < 0;
+  const abs = Math.abs(Math.round(minor));
+  const unit = Math.floor(abs / Math.pow(10, d));
+  const frac = abs % Math.pow(10, d);
+  const grouped = String(unit).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  const fracText = d === 0 ? '' : '.' + String(frac).padStart(d, '0');
+  return (neg ? '−' : '') + grouped + fracText;
+}
+
+function currencyShort(currency) {
+  return (CURRENCIES[currency] && CURRENCIES[currency].short) || currency;
+}
+
+// Split `amount` across `ids` by mode.
+// mode 'equal' | 'exact' | 'shares'
+// parts: { [memberId]: number } — minor units for 'exact', positive weights for 'shares'.
+// Returns { [memberId]: minorUnits } that always sums exactly to amount.
+function allocate(amount, mode, ids, parts = {}) {
+  if (!Number.isInteger(amount) || amount < 0) throw new Error('المبلغ غير صالح');
+  const unique = [...new Set(ids)];
+  if (unique.length === 0) throw new Error('اختر شخصًا واحدًا على الأقل');
+
+  if (mode === 'equal') {
+    const base = Math.floor(amount / unique.length);
+    let remainder = amount - base * unique.length;
+    const out = {};
+    for (const id of unique) {
+      out[id] = base + (remainder > 0 ? 1 : 0);
+      if (remainder > 0) remainder -= 1;
+    }
+    return out;
+  }
+
+  if (mode === 'exact') {
+    const out = {};
+    let sum = 0;
+    for (const id of unique) {
+      const value = parts[id];
+      if (!Number.isInteger(value) || value < 0) throw new Error('أدخل مبلغًا صحيحًا لكل شخص');
+      out[id] = value;
+      sum += value;
+    }
+    if (sum !== amount) throw new Error('مجموع الأنصبة يجب أن يساوي المبلغ');
+    return out;
+  }
+
+  if (mode === 'shares') {
+    const weights = unique.map((id) => {
+      const w = parts[id];
+      if (typeof w !== 'number' || !Number.isFinite(w) || w < 0) throw new Error('أدخل عددًا صحيحًا من الأسهم');
+      return w;
+    });
+    const total = weights.reduce((a, b) => a + b, 0);
+    if (total <= 0) throw new Error('مجموع الأسهم يجب أن يكون أكبر من صفر');
+    const raw = weights.map((w) => (amount * w) / total);
+    const floors = raw.map((v) => Math.floor(v));
+    let remainder = amount - floors.reduce((a, b) => a + b, 0);
+    const order = raw
+      .map((v, i) => ({ i, frac: v - Math.floor(v) }))
+      .sort((a, b) => b.frac - a.frac || a.i - b.i);
+    const out = {};
+    unique.forEach((id, i) => {
+      out[id] = floors[i];
+    });
+    for (let k = 0; k < order.length && remainder > 0; k += 1) {
+      out[unique[order[k].i]] += 1;
+      remainder -= 1;
+    }
+    return out;
+  }
+
+  throw new Error('طريقة تقسيم غير معروفة');
+}
+
+// Net balance per member: paid minus owed. Positive = is owed money.
+function computeBalances(group) {
+  const net = {};
+  for (const m of group.members) net[m.id] = 0;
+  for (const exp of group.expenses) {
+    if (!(exp.payer in net)) continue;
+    net[exp.payer] += exp.amount;
+    const shares = exp.shares || {};
+    for (const [memberId, value] of Object.entries(shares)) {
+      if (memberId in net) net[memberId] -= value;
+    }
+  }
+  return net;
+}
+
+function totalSpent(group) {
+  return group.expenses.reduce((sum, e) => sum + e.amount, 0);
+}
+
+// Greedy debt simplification: at most n-1 transfers, always exact.
+function settle(balances) {
+  const creditors = [];
+  const debtors = [];
+  for (const [id, value] of Object.entries(balances)) {
+    if (value > 0) creditors.push({ id, value });
+    else if (value < 0) debtors.push({ id, value: -value });
+  }
+  creditors.sort((a, b) => b.value - a.value || a.id.localeCompare(b.id));
+  debtors.sort((a, b) => b.value - a.value || a.id.localeCompare(b.id));
+
+  const transfers = [];
+  let i = 0;
+  let j = 0;
+  while (i < debtors.length && j < creditors.length) {
+    const amount = Math.min(debtors[i].value, creditors[j].value);
+    if (amount > 0) transfers.push({ from: debtors[i].id, to: creditors[j].id, amount });
+    debtors[i].value -= amount;
+    creditors[j].value -= amount;
+    if (debtors[i].value === 0) i += 1;
+    if (creditors[j].value === 0) j += 1;
+  }
+  return transfers;
+}
+
+function uid(prefix = 'id') {
+  const rand = Math.random().toString(36).slice(2, 8);
+  return `${prefix}_${Date.now().toString(36)}${rand}`;
+}
+
+function createGroup(name, currency = 'EGP') {
+  const trimmed = String(name || '').trim();
+  if (!trimmed) throw new Error('اكتب اسمًا للمجموعة');
+  return {
+    v: SCHEMA_VERSION,
+    id: uid('g'),
+    name: trimmed.slice(0, 60),
+    currency: CURRENCIES[currency] ? currency : 'EGP',
+    createdAt: new Date().toISOString(),
+    members: [],
+    expenses: [],
+  };
+}
+
+function validateExpense(group, draft) {
+  const errors = [];
+  const amount = draft.amount;
+  if (!Number.isInteger(amount) || amount <= 0) errors.push('المبلغ يجب أن يكون أكبر من صفر');
+  if (!draft.payer || !group.members.some((m) => m.id === draft.payer)) errors.push('اختر من دفع');
+  const participants = (draft.participants || []).filter((id) => group.members.some((m) => m.id === id));
+  if (participants.length === 0) errors.push('اختر من شارك في المصروف');
+  let shares = null;
+  if (errors.length === 0) {
+    try {
+      shares = allocate(amount, draft.mode, participants, draft.parts || {});
+    } catch (err) {
+      errors.push(err.message);
+    }
+  }
+  return { ok: errors.length === 0, errors, shares };
+}
+
+// ---- Link encoding (share a group without a server) ----
+function toBase64Url(bytes) {
+  let binary = '';
+  for (let i = 0; i < bytes.length; i += 1) binary += String.fromCharCode(bytes[i]);
+  return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+function fromBase64Url(text) {
+  const padded = text.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((text.length + 3) % 4);
+  const binary = atob(padded);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
+  return bytes;
+}
+
+function encodeGroup(group) {
+  const payload = {
+    v: SCHEMA_VERSION,
+    n: group.name,
+    c: group.currency,
+    m: group.members.map((m) => [m.id, m.name]),
+    e: group.expenses.map((e) => [e.id, e.desc, e.amount, e.payer, e.mode, e.date, e.shares]),
+  };
+  const bytes = new TextEncoder().encode(JSON.stringify(payload));
+  return toBase64Url(bytes);
+}
+
+function decodeGroup(token) {
+  if (typeof token !== 'string' || token.length < 8) throw new Error('الرابط غير صالح');
+  let raw;
+  try {
+    raw = new TextDecoder().decode(fromBase64Url(token));
+  } catch {
+    throw new Error('الرابط غير صالح');
+  }
+  let payload;
+  try {
+    payload = JSON.parse(raw);
+  } catch {
+    throw new Error('الرابط غير صالح');
+  }
+  if (!payload || payload.v !== SCHEMA_VERSION) throw new Error('نسخة غير مدعومة من الرابط');
+  if (!Array.isArray(payload.m) || !Array.isArray(payload.e)) throw new Error('بيانات المجموعة ناقصة');
+
+  const members = payload.m.map((row) => {
+    if (!Array.isArray(row) || typeof row[0] !== 'string' || typeof row[1] !== 'string') {
+      throw new Error('بيانات الأعضاء غير صالحة');
+    }
+    return { id: row[0], name: row[1].slice(0, 60) };
+  });
+  const ids = new Set(members.map((m) => m.id));
+  const expenses = payload.e.map((row) => {
+    if (!Array.isArray(row) || row.length < 7) throw new Error('بيانات المصاريف غير صالحة');
+    const [id, desc, amount, payer, mode, date, shares] = row;
+    if (typeof id !== 'string' || typeof desc !== 'string') throw new Error('بيانات المصاريف غير صالحة');
+    if (!Number.isInteger(amount) || amount < 0) throw new Error('مبلغ غير صالح في الرابط');
+    if (!ids.has(payer)) throw new Error('دافع غير معروف في الرابط');
+    if (!shares || typeof shares !== 'object') throw new Error('أنصبة غير صالحة في الرابط');
+    const cleanShares = {};
+    for (const [memberId, value] of Object.entries(shares)) {
+      if (!ids.has(memberId) || !Number.isInteger(value) || value < 0) throw new Error('أنصبة غير صالحة في الرابط');
+      cleanShares[memberId] = value;
+    }
+    return {
+      id,
+      desc: desc.slice(0, 120),
+      amount,
+      payer,
+      mode: ['equal', 'exact', 'shares'].includes(mode) ? mode : 'equal',
+      date: typeof date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : new Date().toISOString().slice(0, 10),
+      shares: cleanShares,
+    };
+  });
+  return {
+    v: SCHEMA_VERSION,
+    id: uid('g'),
+    name: typeof payload.n === 'string' && payload.n.trim() ? payload.n.slice(0, 60) : 'مجموعة مستوردة',
+    currency: CURRENCIES[payload.c] ? payload.c : 'EGP',
+    createdAt: new Date().toISOString(),
+    members,
+    expenses,
+  };
+}
+
+function summaryText(group) {
+  const cur = group.currency;
+  const balances = computeBalances(group);
+  const transfers = settle(balances);
+  const lines = [`${group.name} — إجمالي ${formatMoney(totalSpent(group), cur)} ${currencyShort(cur)}`];
+  for (const m of group.members) {
+    const net = balances[m.id] || 0;
+    if (net === 0) continue;
+    lines.push(`${m.name}: ${net > 0 ? 'له' : 'عليه'} ${formatMoney(Math.abs(net), cur)} ${currencyShort(cur)}`);
+  }
+  if (transfers.length === 0) lines.push('الحساب متساوي، لا يوجد ما يُسدَّد.');
+  for (const t of transfers) {
+    const from = group.members.find((m) => m.id === t.from);
+    const to = group.members.find((m) => m.id === t.to);
+    lines.push(`${from ? from.name : '?'} يدفع ${formatMoney(t.amount, cur)} ${currencyShort(cur)} إلى ${to ? to.name : '?'}`);
+  }
+  return lines.join('\n');
+}
+
+const STORAGE_KEY = 'qassem.v1';
+
+const state = {
+  groups: [],
+  activeId: null,
+  tab: 'expenses',
+  theme: 'dark',
+  form: null,
+  toast: null,
+};
+
+let toastTimer = null;
+
+/* ---------- storage ---------- */
+
+function load() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return;
+    const data = JSON.parse(raw);
+    if (Array.isArray(data.groups)) state.groups = data.groups;
+    if (typeof data.activeId === 'string') state.activeId = data.activeId;
+    if (data.theme === 'light' || data.theme === 'dark') state.theme = data.theme;
+  } catch {
+    /* corrupted storage: start clean rather than crash */
+  }
+}
+
+function save() {
+  try {
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({ groups: state.groups, activeId: state.activeId, theme: state.theme }),
+    );
+  } catch {
+    showToast('تعذّر الحفظ في هذا المتصفح. صدّر نسخة احتياطية.', 'error');
+  }
+}
+
+/* ---------- helpers ---------- */
+
+function esc(value) {
+  return String(value == null ? '' : value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function activeGroup() {
+  return state.groups.find((g) => g.id === state.activeId) || null;
+}
+
+function memberName(group, id) {
+  const m = group.members.find((x) => x.id === id);
+  return m ? m.name : 'عضو محذوف';
+}
+
+function today() {
+  return new Date().toISOString().slice(0, 10);
+}
+
+function showToast(message, tone = 'ok', undo) {
+  state.toast = { message, tone, undo };
+  renderToast();
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    state.toast = null;
+    renderToast();
+  }, undo ? 7000 : 3200);
+}
+
+function renderToast() {
+  const host = document.getElementById('toast-host');
+  if (!host) return;
+  if (!state.toast) {
+    host.innerHTML = '';
+    return;
+  }
+  host.innerHTML = `
+    <div class="toast toast-${esc(state.toast.tone)}" role="status" aria-live="polite">
+      <span>${esc(state.toast.message)}</span>
+      ${state.toast.undo ? '<button type="button" class="toast-action" data-action="undo">تراجع</button>' : ''}
+    </div>`;
+}
+
+function setTheme(theme) {
+  state.theme = theme;
+  document.documentElement.dataset.theme = theme;
+  save();
+}
+
+/* ---------- rendering: shell ---------- */
+
+function render() {
+  const group = activeGroup();
+  const root = document.getElementById('app');
+  root.innerHTML = `
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">÷</span>
+        <span class="brand-text"><strong>قسّم</strong><small>حساب المجموعات بدون حسابات</small></span>
+      </div>
+      <button type="button" class="icon-btn" data-action="toggle-theme" aria-label="تبديل المظهر">
+        ${state.theme === 'dark' ? '☀' : '☾'}
+      </button>
+    </header>
+    <main class="page">
+      ${group ? groupView(group) : groupsView()}
+    </main>
+    <div id="toast-host"></div>`;
+  renderToast();
+  const focusTarget = document.querySelector('[data-autofocus]');
+  if (focusTarget) focusTarget.focus();
+}
+
+function groupsView() {
+  const pending = state.pendingImport;
+  const cards = state.groups
+    .map((g) => {
+      const total = totalSpent(g);
+      const balances = computeBalances(g);
+      const open = Object.values(balances).filter((v) => v !== 0).length;
+      return `
+        <li>
+          <button type="button" class="group-card" data-action="open-group" data-id="${esc(g.id)}">
+            <span class="group-name">${esc(g.name)}</span>
+            <span class="group-meta">${g.members.length} أعضاء · ${g.expenses.length} مصروف</span>
+            <span class="group-total">${esc(formatMoney(total, g.currency))} ${esc(currencyShort(g.currency))}</span>
+            <span class="group-state">${open === 0 ? 'الحساب متساوي' : `${open} أرصدة مفتوحة`}</span>
+          </button>
+        </li>`;
+    })
+    .join('');
+
+  return `
+    ${pending ? pendingImportBanner(pending) : ''}
+    <section class="hero">
+      <h1>من دفع ماذا؟ ومن يدين لمن؟</h1>
+      <p>قسّم مصاريف السكن والسفر والطلبات، واحصل على أقل عدد تحويلات لتسوية الحساب. كل شيء يبقى على جهازك، بدون تسجيل ولا حدود يومية.</p>
+      <div class="hero-actions">
+        <button type="button" class="btn btn-primary" data-action="new-group">مجموعة جديدة</button>
+        <button type="button" class="btn btn-ghost" data-action="demo">جرّب مثالًا</button>
+      </div>
+    </section>
+    ${
+      state.groups.length
+        ? `<section class="panel"><h2 class="panel-title">مجموعاتك</h2><ul class="group-list">${cards}</ul></section>`
+        : `<section class="empty">
+             <p class="empty-title">لا توجد مجموعات بعد</p>
+             <p class="empty-body">ابدأ بمجموعة للسكن أو الرحلة، وأضف أول مصروف.</p>
+           </section>`
+    }
+    <section class="panel panel-muted">
+      <h2 class="panel-title">استيراد</h2>
+      <p class="hint">وصلتك رسالة فيها رابط مجموعة؟ افتحه، أو الصق الرابط هنا.</p>
+      <div class="row">
+        <input id="import-link" class="input" type="text" placeholder="الصق رابط المشاركة" aria-label="رابط المشاركة" />
+        <button type="button" class="btn btn-ghost" data-action="import-link">استيراد</button>
+      </div>
+      <div class="row">
+        <label class="file-btn">
+          استيراد ملف نسخة احتياطية
+          <input id="import-file" type="file" accept="application/json,.json" hidden />
+        </label>
+      </div>
+    </section>
+    <footer class="foot">
+      <p>قسّم 1.0 — يعمل بدون إنترنت، وبياناتك محفوظة على جهازك فقط. لا يُرسل التطبيق أي شيء إلى أي خادم.</p>
+    </footer>`;
+}
+
+function pendingImportBanner(group) {
+  return `
+    <section class="banner">
+      <p><strong>${esc(group.name)}</strong> — ${group.members.length} أعضاء و${group.expenses.length} مصروف من رابط مشاركة.</p>
+      <div class="row">
+        <button type="button" class="btn btn-primary" data-action="accept-import">أضفها إلى مجموعاتي</button>
+        <button type="button" class="btn btn-ghost" data-action="dismiss-import">تجاهل</button>
+      </div>
+    </section>`;
+}
+
+function groupView(group) {
+  const tabs = [
+    ['expenses', 'المصاريف'],
+    ['balances', 'الأرصدة'],
+    ['share', 'المشاركة'],
+    ['settings', 'الإعدادات'],
+  ];
+  return `
+    <div class="group-head">
+      <button type="button" class="icon-btn" data-action="back" aria-label="رجوع">→</button>
+      <div>
+        <h1 class="group-title">${esc(group.name)}</h1>
+        <p class="group-sub">${group.members.length} أعضاء · ${esc(formatMoney(totalSpent(group), group.currency))} ${esc(currencyShort(group.currency))} إجمالي</p>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist">
+      ${tabs
+        .map(
+          ([key, label]) => `<button type="button" role="tab" aria-selected="${state.tab === key}" class="tab ${
+            state.tab === key ? 'is-active' : ''
+          }" data-action="tab" data-tab="${key}">${label}</button>`,
+        )
+        .join('')}
+    </nav>
+    <div class="tab-body">${tabBody(group)}</div>`;
+}
+
+function tabBody(group) {
+  if (state.tab === 'balances') return balancesView(group);
+  if (state.tab === 'share') return shareView(group);
+  if (state.tab === 'settings') return settingsView(group);
+  return expensesView(group);
+}
+
+/* ---------- expenses ---------- */
+
+function expensesView(group) {
+  const list = [...group.expenses].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+  const items = list
+    .map((exp) => {
+      const participants = Object.keys(exp.shares || {}).length;
+      return `
+        <li class="expense">
+          <div class="expense-main">
+            <span class="expense-desc">${esc(exp.desc)}</span>
+            <span class="expense-meta">${esc(memberName(group, exp.payer))} دفع · ${participants} مشاركين · ${esc(exp.date)}</span>
+          </div>
+          <div class="expense-side">
+            <span class="expense-amount">${esc(formatMoney(exp.amount, group.currency))}</span>
+            <button type="button" class="link-btn" data-action="delete-expense" data-id="${esc(exp.id)}">حذف</button>
+          </div>
+        </li>`;
+    })
+    .join('');
+
+  return `
+    ${
+      group.members.length < 2
+        ? `<section class="empty">
+             <p class="empty-title">أضف عضوين على الأقل</p>
+             <p class="empty-body">المصروف يحتاج من دفع ومن شارك. أضف الأعضاء من الإعدادات.</p>
+             <button type="button" class="btn btn-primary" data-action="tab" data-tab="settings">إضافة أعضاء</button>
+           </section>`
+        : state.form
+          ? expenseForm(group)
+          : `<button type="button" class="btn btn-primary btn-block" data-action="new-expense">+ أضف مصروفًا</button>`
+    }
+    ${
+      list.length
+        ? `<ul class="expense-list">${items}</ul>`
+        : `<p class="hint">لا مصاريف بعد.</p>`
+    }`;
+}
+
+function expenseForm(group) {
+  const f = state.form;
+  const parts = f.participants.size;
+  const remaining =
+    f.mode === 'exact'
+      ? f.amountCents - Object.values(f.parts).reduce((a, b) => a + (b || 0), 0)
+      : null;
+
+  return `
+    <form class="panel form" data-form="expense" novalidate>
+      <h2 class="panel-title">مصروف جديد</h2>
+      <label class="field">
+        <span>الوصف</span>
+        <input class="input" name="desc" type="text" maxlength="120" placeholder="إيجار، عشاء، بنزين…" value="${esc(f.desc)}" data-autofocus />
+      </label>
+      <div class="field-row">
+        <label class="field">
+          <span>المبلغ (${esc(currencyShort(group.currency))})</span>
+          <input class="input" name="amount" type="text" inputmode="decimal" placeholder="0.00" value="${esc(f.amountText)}" />
+        </label>
+        <label class="field">
+          <span>التاريخ</span>
+          <input class="input" name="date" type="date" value="${esc(f.date)}" />
+        </label>
+      </div>
+      <label class="field">
+        <span>من دفع؟</span>
+        <select class="input" name="payer">
+          ${group.members
+            .map((m) => `<option value="${esc(m.id)}" ${f.payer === m.id ? 'selected' : ''}>${esc(m.name)}</option>`)
+            .join('')}
+        </select>
+      </label>
+      <fieldset class="field">
+        <legend>من شارك؟</legend>
+        <div class="chips">
+          ${group.members
+            .map(
+              (m) => `<label class="chip ${f.participants.has(m.id) ? 'is-on' : ''}">
+                <input type="checkbox" name="participant" value="${esc(m.id)}" ${f.participants.has(m.id) ? 'checked' : ''} />
+                <span>${esc(m.name)}</span>
+              </label>`,
+            )
+            .join('')}
+        </div>
+      </fieldset>
+      <label class="field">
+        <span>طريقة التقسيم</span>
+        <select class="input" name="mode">
+          <option value="equal" ${f.mode === 'equal' ? 'selected' : ''}>بالتساوي</option>
+          <option value="shares" ${f.mode === 'shares' ? 'selected' : ''}>بالأسهم</option>
+          <option value="exact" ${f.mode === 'exact' ? 'selected' : ''}>مبالغ محددة</option>
+        </select>
+      </label>
+      ${
+        f.mode !== 'equal' && parts > 0
+          ? `<div class="parts">
+              ${[...f.participants]
+                .map((id) => {
+                  const value = f.parts[id];
+                  const shown =
+                    f.mode === 'exact' && Number.isFinite(value) ? formatMoney(value, group.currency) : value == null ? '' : String(value);
+                  return `<label class="field">
+                    <span>${esc(memberName(group, id))}${f.mode === 'exact' ? ` (${esc(currencyShort(group.currency))})` : ' (أسهم)'}</span>
+                    <input class="input" name="part" data-member="${esc(id)}" type="text" inputmode="${f.mode === 'exact' ? 'decimal' : 'numeric'}" value="${esc(shown)}" />
+                  </label>`;
+                })
+                .join('')}
+              ${
+                f.mode === 'exact'
+                  ? `<p class="hint ${remaining === 0 ? 'ok' : ''}">المتبقي: ${esc(formatMoney(remaining, group.currency))} ${esc(
+                      currencyShort(group.currency),
+                    )}</p>`
+                  : ''
+              }
+            </div>`
+          : ''
+      }
+      <div class="form-errors" role="alert" aria-live="assertive">${(f.errors || []).map((e) => `<p>${esc(e)}</p>`).join('')}</div>
+      <div class="row">
+        <button type="submit" class="btn btn-primary">حفظ المصروف</button>
+        <button type="button" class="btn btn-ghost" data-action="cancel-expense">إلغاء</button>
+      </div>
+    </form>`;
+}
+
+function newForm(group) {
+  const ids = group.members.map((m) => m.id);
+  return {
+    desc: '',
+    amountText: '',
+    amountCents: 0,
+    payer: ids[0] || null,
+    mode: 'equal',
+    participants: new Set(ids),
+    parts: {},
+    date: today(),
+    errors: [],
+  };
+}
+
+/* ---------- balances ---------- */
+
+function balancesView(group) {
+  const balances = computeBalances(group);
+  const transfers = settle(balances);
+  const cur = group.currency;
+  return `
+    <section class="panel">
+      <h2 class="panel-title">صافي كل شخص</h2>
+      <ul class="balance-list">
+        ${group.members
+          .map((m) => {
+            const net = balances[m.id] || 0;
+            const tone = net > 0 ? 'owed' : net < 0 ? 'owes' : 'even';
+            const label = net > 0 ? 'له' : net < 0 ? 'عليه' : 'متعادل';
+            return `<li class="balance ${tone}">
+              <span class="balance-name">${esc(m.name)}</span>
+              <span class="balance-amount">${net === 0 ? '—' : esc(formatMoney(Math.abs(net), cur))} ${net === 0 ? '' : esc(currencyShort(cur))}</span>
+              <span class="balance-tag">${label}</span>
+            </li>`;
+          })
+          .join('')}
+      </ul>
+    </section>
+    <section class="panel">
+      <h2 class="panel-title">خطة التسوية (${transfers.length} تحويل)</h2>
+      ${
+        transfers.length
+          ? `<ol class="transfer-list">
+              ${transfers
+                .map(
+                  (t) => `<li class="transfer">
+                    <span class="transfer-from">${esc(memberName(group, t.from))}</span>
+                    <span class="transfer-arrow">يدفع</span>
+                    <span class="transfer-amount">${esc(formatMoney(t.amount, cur))} ${esc(currencyShort(cur))}</span>
+                    <span class="transfer-arrow">إلى</span>
+                    <span class="transfer-to">${esc(memberName(group, t.to))}</span>
+                  </li>`,
+                )
+                .join('')}
+            </ol>`
+          : `<p class="hint ok">الحساب متساوي تمامًا.</p>`
+      }
+    </section>`;
+}
+
+/* ---------- share ---------- */
+
+function shareView(group) {
+  const link = buildLink(group);
+  return `
+    <section class="panel">
+      <h2 class="panel-title">رابط المجموعة</h2>
+      <p class="hint">الرابط يحتوي نسخة من المجموعة، ويعمل بدون إنترنت عند فتحه. من يفتحه يستطيع إضافتها عنده.</p>
+      <textarea id="share-link" class="input textarea" rows="3" readonly>${esc(link)}</textarea>
+      <div class="row">
+        <button type="button" class="btn btn-primary" data-action="copy-link">نسخ الرابط</button>
+        <button type="button" class="btn btn-ghost" data-action="share-whatsapp">إرسال في واتساب</button>
+      </div>
+    </section>
+    <section class="panel">
+      <h2 class="panel-title">ملخص جاهز للإرسال</h2>
+      <pre class="summary">${esc(summaryText(group))}</pre>
+      <div class="row">
+        <button type="button" class="btn btn-ghost" data-action="copy-summary">نسخ الملخص</button>
+        <button type="button" class="btn btn-ghost" data-action="export-json">تنزيل نسخة احتياطية</button>
+      </div>
+    </section>`;
+}
+
+function buildLink(group) {
+  const base = location.href.split('#')[0];
+  return `${base}#g=${encodeGroup(group)}`;
+}
+
+/* ---------- settings ---------- */
+
+function settingsView(group) {
+  return `
+    <section class="panel">
+      <h2 class="panel-title">المجموعة</h2>
+      <label class="field">
+        <span>الاسم</span>
+        <input class="input" name="group-name" type="text" maxlength="60" value="${esc(group.name)}" data-setting="name" />
+      </label>
+      <label class="field">
+        <span>العملة</span>
+        <select class="input" name="group-currency" data-setting="currency">
+          ${Object.entries(CURRENCIES)
+            .map(([code, meta]) => `<option value="${code}" ${group.currency === code ? 'selected' : ''}>${esc(meta.label)} (${esc(meta.short)})</option>`)
+            .join('')}
+        </select>
+      </label>
+      <p class="hint">تغيير العملة يغيّر الرمز فقط، ولا يحوّل المبالغ.</p>
+    </section>
+    <section class="panel">
+      <h2 class="panel-title">الأعضاء</h2>
+      <ul class="member-list">
+        ${group.members
+          .map(
+            (m) => `<li class="member">
+              <input class="input member-input" type="text" maxlength="40" value="${esc(m.name)}" data-member-name="${esc(m.id)}" aria-label="اسم العضو" />
+              <button type="button" class="link-btn danger" data-action="remove-member" data-id="${esc(m.id)}">حذف</button>
+            </li>`,
+          )
+          .join('')}
+      </ul>
+      <form class="row" data-form="member">
+        <input class="input" name="member" type="text" maxlength="40" placeholder="اسم عضو جديد" aria-label="اسم عضو جديد" />
+        <button type="submit" class="btn btn-ghost">إضافة</button>
+      </form>
+    </section>
+    <section class="panel panel-danger">
+      <h2 class="panel-title">حذف المجموعة</h2>
+      <p class="hint">تُحذف المجموعة ومصاريفها من هذا الجهاز. لا يمكن التراجع بعد الحذف.</p>
+      <button type="button" class="btn btn-danger" data-action="delete-group">حذف المجموعة</button>
+    </section>`;
+}
+
+/* ---------- actions ---------- */
+
+function addExpense(group, form) {
+  const data = new FormData(form);
+  const draft = state.form;
+  draft.desc = String(data.get('desc') || '').trim();
+  draft.date = String(data.get('date') || today());
+  draft.payer = String(data.get('payer') || '');
+  const amountCents = parseMoney(draft.amountText, group.currency);
+  draft.amountCents = amountCents == null ? 0 : amountCents;
+
+  const result = validateExpense(group, {
+    amount: amountCents,
+    payer: draft.payer,
+    participants: [...draft.participants],
+    mode: draft.mode,
+    parts: draft.parts,
+  });
+
+  const errors = [...result.errors];
+  if (!draft.desc) errors.unshift('اكتب وصفًا للمصروف');
+  if (errors.length) {
+    draft.errors = errors;
+    render();
+    return;
+  }
+
+  group.expenses.push({
+    id: uid('e'),
+    desc: draft.desc,
+    amount: amountCents,
+    payer: draft.payer,
+    mode: draft.mode,
+    date: draft.date,
+    shares: result.shares,
+  });
+  state.form = null;
+  save();
+  showToast('تم حفظ المصروف');
+  render();
+}
+
+function deleteExpense(group, id) {
+  const index = group.expenses.findIndex((e) => e.id === id);
+  if (index === -1) return;
+  const [removed] = group.expenses.splice(index, 1);
+  save();
+  render();
+  showToast('تم حذف المصروف', 'ok', () => {
+    group.expenses.splice(index, 0, removed);
+    save();
+    render();
+  });
+}
+
+function addMember(group, name) {
+  const trimmed = String(name || '').trim();
+  if (!trimmed) return;
+  if (group.members.some((m) => m.name === trimmed)) {
+    showToast('هذا الاسم موجود بالفعل', 'error');
+    return;
+  }
+  group.members.push({ id: uid('m'), name: trimmed.slice(0, 40) });
+  save();
+  render();
+}
+
+function removeMember(group, id) {
+  const used = group.expenses.some((e) => e.payer === id || (e.shares && id in e.shares));
+  if (used) {
+    showToast('لا يمكن حذف عضو له مصاريف. احذف مصاريفه أولًا.', 'error');
+    return;
+  }
+  group.members = group.members.filter((m) => m.id !== id);
+  save();
+  render();
+}
+
+function copyText(text, okMessage) {
+  const done = () => showToast(okMessage);
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done, () => fallbackCopy(text, done));
+  } else {
+    fallbackCopy(text, done);
+  }
+}
+
+function fallbackCopy(text, done) {
+  const area = document.createElement('textarea');
+  area.value = text;
+  area.setAttribute('readonly', '');
+  area.style.position = 'fixed';
+  area.style.opacity = '0';
+  document.body.appendChild(area);
+  area.select();
+  try {
+    document.execCommand('copy');
+    done();
+  } catch {
+    showToast('تعذّر النسخ، انسخ النص يدويًا', 'error');
+  }
+  document.body.removeChild(area);
+}
+
+function download(filename, text, mime = 'application/json') {
+  const blob = new Blob([text], { type: `${mime};charset=utf-8` });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+}
+
+function importLink(text) {
+  const raw = String(text || '').trim();
+  if (!raw) {
+    showToast('الصق رابطًا أو رمز مشاركة', 'error');
+    return;
+  }
+  const token = raw.includes('#g=') ? raw.split('#g=')[1] : raw;
+  try {
+    const group = decodeGroup(token.split('&')[0]);
+    state.pendingImport = group;
+    render();
+    showToast('تم فك الرابط. راجع المجموعة ثم أضفها.');
+  } catch (err) {
+    showToast(err.message || 'الرابط غير صالح', 'error');
+  }
+}
+
+function acceptImport() {
+  const group = state.pendingImport;
+  if (!group) return;
+  const existing = state.groups.find((g) => g.name === group.name && g.expenses.length === group.expenses.length);
+  if (existing) {
+    group.name = `${group.name} (2)`;
+  }
+  state.groups.unshift(group);
+  state.pendingImport = null;
+  state.activeId = group.id;
+  save();
+  if (location.hash.startsWith('#g=')) {
+    history.replaceState(null, '', location.pathname + location.search);
+  }
+  render();
+  showToast('تمت إضافة المجموعة');
+}
+
+function demoGroup() {
+  const a = { id: uid('m'), name: 'أحمد' };
+  const b = { id: uid('m'), name: 'منى' };
+  const c = { id: uid('m'), name: 'يوسف' };
+  const group = createGroup('سكن الطلبة', 'EGP');
+  group.members = [a, b, c];
+  const push = (desc, amount, payer, mode, ids, parts, date) => {
+    const shares = allocate(amount, mode, ids, parts);
+    group.expenses.push({ id: uid('e'), desc, amount, payer, mode, date, shares });
+  };
+  push('إيجار الشهر', 450000, a.id, 'equal', [a.id, b.id, c.id], {}, '2026-11-01');
+  push('بقالة', 87550, b.id, 'equal', [a.id, b.id, c.id], {}, '2026-11-04');
+  push('إنترنت', 30000, c.id, 'equal', [a.id, b.id], {}, '2026-11-06');
+  push('تنظيف', 20000, b.id, 'shares', [a.id, b.id, c.id], { [a.id]: 2, [b.id]: 1, [c.id]: 1 }, '2026-11-09');
+  state.groups.unshift(group);
+  state.activeId = group.id;
+  state.tab = 'balances';
+  save();
+  render();
+}
+
+/* ---------- events ---------- */
+
+function onClick(event) {
+  const target = event.target.closest('[data-action]');
+  if (!target) return;
+  const action = target.dataset.action;
+  const group = activeGroup();
+
+  if (action === 'toggle-theme') {
+    setTheme(state.theme === 'dark' ? 'light' : 'dark');
+    render();
+    return;
+  }
+  if (action === 'new-group') {
+    const name = window.prompt ? window.prompt('اسم المجموعة؟', 'مجموعة جديدة') : 'مجموعة جديدة';
+    if (name === null) return;
+    try {
+      const created = createGroup(name);
+      state.groups.unshift(created);
+      state.activeId = created.id;
+      state.tab = 'settings';
+      save();
+      render();
+    } catch (err) {
+      showToast(err.message, 'error');
+    }
+    return;
+  }
+  if (action === 'demo') {
+    demoGroup();
+    return;
+  }
+  if (action === 'open-group') {
+    state.activeId = target.dataset.id;
+    state.tab = 'expenses';
+    state.form = null;
+    save();
+    render();
+    return;
+  }
+  if (action === 'back') {
+    state.activeId = null;
+    state.form = null;
+    save();
+    render();
+    return;
+  }
+  if (action === 'tab') {
+    state.tab = target.dataset.tab;
+    render();
+    return;
+  }
+  if (action === 'new-expense' && group) {
+    state.form = newForm(group);
+    render();
+    return;
+  }
+  if (action === 'cancel-expense') {
+    state.form = null;
+    render();
+    return;
+  }
+  if (action === 'delete-expense' && group) {
+    deleteExpense(group, target.dataset.id);
+    return;
+  }
+  if (action === 'remove-member' && group) {
+    removeMember(group, target.dataset.id);
+    return;
+  }
+  if (action === 'copy-link' && group) {
+    copyText(buildLink(group), 'تم نسخ الرابط');
+    return;
+  }
+  if (action === 'copy-summary' && group) {
+    copyText(summaryText(group), 'تم نسخ الملخص');
+    return;
+  }
+  if (action === 'share-whatsapp' && group) {
+    const text = `${summaryText(group)}\n\n${buildLink(group)}`;
+    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+    return;
+  }
+  if (action === 'export-json' && group) {
+    download(`${group.name || 'group'}.json`, JSON.stringify(group, null, 2));
+    showToast('تم تنزيل النسخة الاحتياطية');
+    return;
+  }
+  if (action === 'import-link') {
+    const input = document.getElementById('import-link');
+    importLink(input ? input.value : '');
+    return;
+  }
+  if (action === 'accept-import') {
+    acceptImport();
+    return;
+  }
+  if (action === 'dismiss-import') {
+    state.pendingImport = null;
+    render();
+    return;
+  }
+  if (action === 'delete-group' && group) {
+    state.groups = state.groups.filter((g) => g.id !== group.id);
+    state.activeId = null;
+    save();
+    render();
+    showToast('تم حذف المجموعة');
+    return;
+  }
+  if (action === 'undo' && state.toast && state.toast.undo) {
+    const undo = state.toast.undo;
+    state.toast = null;
+    undo();
+  }
+}
+
+function onSubmit(event) {
+  const form = event.target.closest('form[data-form]');
+  if (!form) return;
+  event.preventDefault();
+  const group = activeGroup();
+  if (!group) return;
+  if (form.dataset.form === 'expense') {
+    addExpense(group, form);
+    return;
+  }
+  if (form.dataset.form === 'member') {
+    const input = form.querySelector('input[name="member"]');
+    addMember(group, input ? input.value : '');
+    if (input) input.value = '';
+  }
+}
+
+function onInput(event) {
+  const group = activeGroup();
+  if (!group) return;
+  const el = event.target;
+
+  if (el.name === 'amount' && state.form) {
+    state.form.amountText = el.value;
+    const cents = parseMoney(el.value, group.currency);
+    state.form.amountCents = cents == null ? 0 : cents;
+    const remaining = document.querySelector('.form .hint.ok, .form .hint');
+    if (state.form.mode === 'exact' && remaining) {
+      const sum = Object.values(state.form.parts).reduce((a, b) => a + (b || 0), 0);
+      remaining.textContent = `المتبقي: ${formatMoney((cents || 0) - sum, group.currency)} ${currencyShort(group.currency)}`;
+      remaining.classList.toggle('ok', (cents || 0) - sum === 0);
+    }
+    return;
+  }
+
+  if (el.name === 'part' && state.form) {
+    const memberId = el.dataset.member;
+    if (state.form.mode === 'exact') {
+      const cents = parseMoney(el.value, group.currency);
+      state.form.parts[memberId] = cents == null ? 0 : cents;
+    } else {
+      const weight = Number(String(el.value).replace(/[^\d.]/g, ''));
+      state.form.parts[memberId] = Number.isFinite(weight) ? weight : 0;
+    }
+    return;
+  }
+
+  if (el.dataset.memberName) {
+    const member = group.members.find((m) => m.id === el.dataset.memberName);
+    if (member) {
+      member.name = el.value.slice(0, 40) || 'بدون اسم';
+      save();
+    }
+    return;
+  }
+
+  if (el.dataset.setting === 'name') {
+    group.name = el.value.slice(0, 60) || 'مجموعة';
+    save();
+    return;
+  }
+}
+
+function onChange(event) {
+  const group = activeGroup();
+  if (!group) return;
+  const el = event.target;
+
+  if (el.name === 'participant' && state.form) {
+    if (el.checked) state.form.participants.add(el.value);
+    else state.form.participants.delete(el.value);
+    render();
+    return;
+  }
+  if (el.name === 'mode' && state.form) {
+    state.form.mode = el.value;
+    render();
+    return;
+  }
+  if (el.name === 'payer' && state.form) {
+    state.form.payer = el.value;
+    return;
+  }
+  if (el.dataset.setting === 'currency') {
+    group.currency = el.value;
+    save();
+    render();
+    return;
+  }
+  if (el.id === 'import-file') {
+    const file = el.files && el.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result));
+        if (!parsed || !Array.isArray(parsed.members) || !Array.isArray(parsed.expenses)) throw new Error('ملف غير صالح');
+        state.pendingImport = { ...parsed, id: uid('g') };
+        render();
+        showToast('راجع المجموعة ثم أضفها');
+      } catch {
+        showToast('الملف ليس نسخة احتياطية صالحة', 'error');
+      }
+    };
+    reader.readAsText(file);
+  }
+}
+
+function onKeydown(event) {
+  if (event.key === 'Enter' && event.target.id === 'import-link') {
+    event.preventDefault();
+    importLink(event.target.value);
+  }
+}
+
+/* ---------- boot ---------- */
+
+function boot() {
+  load();
+  document.documentElement.dataset.theme = state.theme;
+  const hash = location.hash || '';
+  if (hash.startsWith('#g=')) {
+    try {
+      state.pendingImport = decodeGroup(hash.slice(3));
+      // A share link always lands on the import prompt, even if this device already has groups.
+      state.activeId = null;
+    } catch (err) {
+      showToast(err.message || 'الرابط غير صالح', 'error');
+    }
+  }
+  document.addEventListener('click', onClick);
+  document.addEventListener('submit', onSubmit);
+  document.addEventListener('input', onInput);
+  document.addEventListener('change', onChange);
+  document.addEventListener('keydown', onKeydown);
+  render();
+}
+
+boot();
+
+})();</script>
+  </body>
+</html>
